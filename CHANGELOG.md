@@ -19,6 +19,7 @@ First public version. It continues the `contactsheet` tool, whose command, optio
 - `frameindex review` shows same-named files side by side.
 - `frameindex.api`, a small typed library.
 - `--raw-preview`, `--cache-dir` and `--incremental`, all off by default.
+- Apache License 2.0.
 
 ### Changed since contactsheet 0.2
 

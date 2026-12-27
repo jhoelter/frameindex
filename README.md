@@ -99,4 +99,4 @@ All test images are generated. Please never add photographs to this repository.
 
 ## Licence
 
-No licence has been chosen yet. Until a licence file is added, no permission to reuse this code is granted.
+Copyright 2026 Jérémie Hoelter. FrameIndex is available under the [Apache License 2.0](LICENSE). Packages it depends on have [their own licences](THIRD_PARTY_NOTICES.md).

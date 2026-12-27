@@ -36,7 +36,7 @@ def embedded_preview(path: Path, box: tuple[int, int]) -> tuple[Image.Image, lis
             full = (raw.sizes.iwidth, raw.sizes.iheight)
     except Exception as exc:
         raise PreviewUnavailable(f'no usable embedded preview: {type(exc).__name__}: {exc}') from exc
-    if thumb.format != rawpy.ThumbFormat.JPEG:
+    if thumb.format != rawpy.ThumbFormat.JPEG or not isinstance(thumb.data, bytes):
         raise PreviewUnavailable(f'unsupported embedded preview format: {thumb.format}')
     try:
         with Image.open(io.BytesIO(thumb.data), formats=['JPEG']) as source:

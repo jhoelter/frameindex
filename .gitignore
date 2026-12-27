@@ -1,0 +1,27 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environment (uv) ---
+.venv/
+
+# --- Test / tool caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- OS ---
+.DS_Store
+
+# --- ContactSheets run output (default output dir; use -o to relocate) ---
+/ContactSheets/
+
+# --- Demo project from the README ---
+/demo/

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "frameindex"
+dynamic = ["version"]
+description = "Offline, non-destructive contact sheet archives for photo projects (JPEG, PSD/PSB, RAW)"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = ["pillow>=10.4"]
+keywords = ["contact sheet", "photography", "archive", "raw", "psd"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+raw = ["rawpy>=0.22", "numpy"]
+psd = ["psd-tools[composite]>=1.10"]
+all = ["frameindex[raw,psd]"]
+
+[project.scripts]
+frameindex = "frameindex.cli:main"
+contactsheet = "frameindex.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jhoelter/frameindex"
+
+[dependency-groups]
+# The checkout installs every codec, as the original project did.
+dev = ["frameindex[all]", "pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+
+[tool.hatch.version]
+path = "src/frameindex/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/frameindex", "src/contactsheet.py"]
+sources = ["src"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "docs", "examples", "tools", "contactsheet.py", "README.md", "CHANGELOG.md",
+                "THIRD_PARTY_NOTICES.md", "AGENTS.md", "uv.lock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E701", "E702"]
+
+[tool.mypy]
+files = ["src/frameindex"]
+python_version = "3.11"
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["rawpy.*", "psd_tools.*"]
+ignore_missing_imports = true

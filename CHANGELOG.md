@@ -4,9 +4,16 @@ The command and the library are versioned separately. The library contract is `f
 
 | FrameIndex | Library contract | Python | Pillow | rawpy | psd-tools |
 |---|---|---|---|---|---|
+| 0.3.1 | 1.0.0 | 3.11 to 3.14 | 10.4 or later | 0.22 or later | 1.10 or later |
 | 0.3.0 | 1.0.0 | 3.11 to 3.14 | 10.4 or later | 0.22 or later | 1.10 or later |
 
 These are the declared minimums. Tests run against the versions in `uv.lock`.
+
+## 0.3.1
+
+First version for PyPI. The command and the library work as in 0.3.0.
+
+- The README describes installation from PyPI, and its links work outside GitHub.
 
 ## 0.3.0
 

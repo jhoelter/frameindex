@@ -1,0 +1,50 @@
+name: Publish to PyPI
+
+# Run by hand from main, for a tag that already has a GitHub release.
+# Uploads the exact files attached to that release. Nothing is rebuilt.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v1.2.3
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  pypi:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/frameindex/
+    permissions:
+      contents: read # download the release files
+      id-token: write # prove this workflow's identity to PyPI
+    steps:
+      - name: Download and check the release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a release tag"; exit 1; }
+          version="${TAG#v}"
+          mkdir dist
+          gh release download "$TAG" --dir dist
+          cd dist
+          shasum -a 256 -c SHA256SUMS
+          mv SHA256SUMS ..
+          expected="$(printf '%s\n' "frameindex-$version-py3-none-any.whl" "frameindex-$version.tar.gz")"
+          [ "$(LC_ALL=C ls)" = "$expected" ] || { echo "Unexpected release files:"; ls; exit 1; }
+          for file in $expected; do
+            grep -qF "  $file" ../SHA256SUMS || { echo "No checksum for $file"; exit 1; }
+          done
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

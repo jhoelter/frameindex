@@ -10,12 +10,13 @@ Contact sheets are not a backup. They lose resolution, metadata and editing lati
 
 ## Install
 
-FrameIndex needs Python 3.11 to 3.14 on macOS or Linux. It is not on PyPI yet, so install it from a checkout with [uv](https://docs.astral.sh/uv/):
+FrameIndex needs Python 3.11 to 3.14 on macOS or Linux. Install it with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-git clone https://github.com/jhoelter/frameindex.git
-uv tool install './frameindex[all]'
+uv tool install 'frameindex[all]'
 ```
+
+To use it as a library, run `uv add frameindex` in your project.
 
 | Install | Reads |
 |---|---|
@@ -47,6 +48,7 @@ frameindex batch /photos --output /proofs-by-shoot --group-by depth --depth 2
 To try it without your own photographs:
 
 ```sh
+git clone https://github.com/jhoelter/frameindex.git
 cd frameindex
 uv run python examples/make_demo.py demo
 uv run frameindex demo/project --dry-run
@@ -79,12 +81,12 @@ A successful run means the selected files were decoded and the sheets were check
 
 ## Documentation
 
-- [Commands](docs/cli.md)
-- [What an archive contains](docs/output.md)
-- [Python library](docs/library.md)
-- [Formats, limits and troubleshooting](docs/troubleshooting.md)
-- [Changes](CHANGELOG.md)
-- [Third-party software](THIRD_PARTY_NOTICES.md)
+- [Commands](https://github.com/jhoelter/frameindex/blob/main/docs/cli.md)
+- [What an archive contains](https://github.com/jhoelter/frameindex/blob/main/docs/output.md)
+- [Python library](https://github.com/jhoelter/frameindex/blob/main/docs/library.md)
+- [Formats, limits and troubleshooting](https://github.com/jhoelter/frameindex/blob/main/docs/troubleshooting.md)
+- [Changes](https://github.com/jhoelter/frameindex/blob/main/CHANGELOG.md)
+- [Third-party software](https://github.com/jhoelter/frameindex/blob/main/THIRD_PARTY_NOTICES.md)
 
 ## Development
 
@@ -99,4 +101,4 @@ All test images are generated. Please never add photographs to this repository.
 
 ## Licence
 
-Copyright 2026 Jérémie Hoelter. FrameIndex is available under the [Apache License 2.0](LICENSE). Packages it depends on have [their own licences](THIRD_PARTY_NOTICES.md).
+Copyright 2026 Jérémie Hoelter. FrameIndex is available under the [Apache License 2.0](https://github.com/jhoelter/frameindex/blob/main/LICENSE). Packages it depends on have [their own licences](https://github.com/jhoelter/frameindex/blob/main/THIRD_PARTY_NOTICES.md).

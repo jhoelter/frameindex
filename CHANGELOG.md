@@ -8,7 +8,7 @@ The command and the library are versioned separately. The library contract is `f
 
 These are the declared minimums. Tests run against the versions in `uv.lock`.
 
-## 0.3.0 (unreleased)
+## 0.3.0
 
 First public version. It continues the `contactsheet` tool, whose command, options, output and Python module still work.
 

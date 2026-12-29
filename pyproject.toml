@@ -7,7 +7,7 @@ name = "frameindex"
 dynamic = ["version"]
 description = "Offline, non-destructive contact sheet archives for photo projects (JPEG, PSD/PSB, RAW)"
 readme = "README.md"
-requires-python = ">=3.11,<3.15"
+requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = ["pillow>=10.4"]

@@ -10,11 +10,13 @@ Contact sheets are not a backup. They lose resolution, metadata and editing lati
 
 ## Install
 
-FrameIndex needs Python 3.11 to 3.14 on macOS or Linux. Install it with [uv](https://docs.astral.sh/uv/):
+FrameIndex needs Python 3.11 to 3.15 on macOS or Linux. Install it with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv tool install 'frameindex[all]'
+uv tool install --python 3.15 'frameindex[all]'
 ```
+
+uv downloads Python 3.15 if you do not have it.
 
 To use it as a library, run `uv add frameindex` in your project.
 

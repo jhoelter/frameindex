@@ -13,13 +13,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  linux:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python: ['3.11', '3.12', '3.13', '3.14']
-    runs-on: ${{ matrix.os }}
+        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       UV_PYTHON: ${{ matrix.python }}
@@ -33,33 +32,52 @@ jobs:
       - run: uv run --locked mypy
       - run: uv run --locked pytest -q
 
-  package:
+  linux-package:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
         extras: ['', '[all]']
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      EXTRAS: ${{ matrix.extras }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv build
-      - name: Test the installed wheel away from the checkout
-        env:
-          EXTRAS: ${{ matrix.extras }}
+      - run: tools/test_wheel.sh "$EXTRAS"
+
+  # One job, because hosted macOS machines are scarce. Every check runs even if an earlier one fails.
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Test every Python version and the package
         run: |
-          work="$RUNNER_TEMP/away from checkout"
-          mkdir "$work"
-          cp -R tests examples "$work"
-          wheel="$(ls "$PWD"/dist/*.whl)"
-          cd "$work"
-          uv venv --python 3.13
-          uv pip install "$wheel$EXTRAS" pytest
-          . .venv/bin/activate
-          python -m pytest -q tests
-          python examples/make_demo.py demo
-          frameindex demo/project -n 12 -w 1600
-          contactsheet demo/project --dry-run
+          failed=''
+          check() {
+            local name="$1"; shift
+            echo "::group::$name"
+            if "$@"; then result=passed; else result=FAILED; failed="$failed $name;"; fi
+            echo "::endgroup::"
+            echo "$name: $result"
+            echo "- $name: $result" >> "$GITHUB_STEP_SUMMARY"
+          }
+          suite() {
+            export UV_PYTHON="$1" UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/venv-$1"
+            uv sync --locked && uv run --locked mypy && uv run --locked pytest -q
+          }
+          for python in 3.11 3.12 3.13 3.14 3.15; do
+            check "Python $python" suite "$python"
+          done
+          unset UV_PYTHON UV_PROJECT_ENVIRONMENT
+          check "Build" uv build
+          check "Package, no extras" tools/test_wheel.sh
+          check "Package, all extras" tools/test_wheel.sh '[all]'
+          [ -z "$failed" ] || { echo "::error::Failed:$failed"; exit 1; }

@@ -4,10 +4,15 @@ The command and the library are versioned separately. The library contract is `f
 
 | FrameIndex | Library contract | Python | Pillow | rawpy | psd-tools |
 |---|---|---|---|---|---|
+| 0.4.0 | 1.0.0 | 3.11 to 3.15 | 10.4 or later | 0.22 or later | 1.10 or later |
 | 0.3.1 | 1.0.0 | 3.11 to 3.14 | 10.4 or later | 0.22 or later | 1.10 or later |
 | 0.3.0 | 1.0.0 | 3.11 to 3.14 | 10.4 or later | 0.22 or later | 1.10 or later |
 
 These are the declared minimums. Tests run against the versions in `uv.lock`.
+
+## 0.4.0
+
+- Python 3.15 is supported and is the recommended version. Python 3.11 to 3.14 still work.
 
 ## 0.3.1
 
